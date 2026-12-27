@@ -14,7 +14,7 @@ async function renderGames(gameJson) {
         a.href = `lutris:rungame/${game.slug}`;
         const coverUrl = `https://lutris.net/games/cover/${game.slug}.jpg`
         a.innerHTML = `
-<img class="lutris-cover" src="${coverUrl}" alt="">
+<img class="lutris-cover" src="${coverUrl}">
 <span class="lutris-title">${game.name}</span>
 `;
         container.appendChild(a);

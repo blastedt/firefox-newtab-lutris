@@ -5,7 +5,7 @@ export async function getMessage() {
   return message;
 }
 
-export async function readFullAsync(length, buffer = new Uint8Array(65536)) {
+async function readFullAsync(length, buffer = new Uint8Array(65536)) {
   const data = [];
   while (data.length < length) {
     const input = await fs.open("/dev/stdin");
