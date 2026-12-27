@@ -2,6 +2,7 @@
 import { execSync } from "node:child_process";
 import { getMessage, sendMessage } from "./native_messaging.js";
 
+const MAX_GAME_COUNT = 5;
 
 function get_lutris_recent() {
     const response = execSync("lutris -loj", { encoding: "utf-8" });
@@ -14,6 +15,7 @@ function get_lutris_recent() {
             lastplayed: new Date(game.lastplayed),
         }))
         .sort((a, b) => a - b)
+        .slice(0, MAX_GAME_COUNT);
     return recent;
 }
 
