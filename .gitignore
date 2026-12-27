@@ -1,2 +1,4 @@
 lutris_recent.json
 dist
+JWT_ISSUER
+JWT_SECRET
