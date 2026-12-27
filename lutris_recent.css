@@ -1,0 +1,30 @@
+.lutris-grid {
+    display: flex;
+    gap: 20px;
+}
+
+.lutris-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+}
+
+#lutris-recent a, a:hover, a:active, a:visited {
+    border: none;
+    outline: none;
+    text-decoration: none;
+    color: inherit;
+    -webkit-tap-highlight-color: white;
+}
+
+.lutris-title {
+    font-variant: small-caps
+}
+
+.lutris-cover {
+    /* width: 186px;
+    height: 248px; */
+    transform: scale(0.7)
+}

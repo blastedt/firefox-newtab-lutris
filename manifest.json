@@ -1,0 +1,14 @@
+{
+  "manifest_version": 2,
+  "name": "Tim's New Tab Bullshit",
+  "version": "420.69",
+  "permissions": ["topSites"],
+  "chrome_url_overrides": {
+    "newtab": "new_tab.html"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "@tim-newtab"
+    }
+  }
+}

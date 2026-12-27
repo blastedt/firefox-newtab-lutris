@@ -1,0 +1,123 @@
+body {
+    background-color: #131215;
+    color: rgb(242, 240, 248);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: system-ui;
+    gap: 8px;
+    padding-top: 10%;
+    box-sizing: border-box;
+}
+
+.shelf {
+    /* border: 1px solid  */
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    width: 70%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    box-sizing: border-box;
+    border-radius: 12px;
+}
+
+.shelf-header {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.shelf-content {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+#top-site-grid {
+    display: flex;
+    flex-direction: row;
+    /* width: 70%; */
+    /* gap: 30px; */
+    justify-content: space-between;
+}
+
+#top-site-grid a,
+a:visited,
+a:active,
+a:visited {
+    border: none;
+    outline: none;
+    text-decoration: none;
+    color: inherit;
+    -webkit-tap-highlight-color: white;
+}
+
+.top-site-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    width: 75px;
+    height: 120px;
+}
+
+.top-site-card span {
+    width: 100%;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    /* Maximum number of lines before "..." */
+    overflow: hidden;
+    font-size: 13px;
+}
+
+.top-site-card img {
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+    border-radius: 12px;
+    background-color: #252428;
+    /* border: 1px solid #b7b5ba; */
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.lutris-grid {
+    display: flex;
+    gap: 20px;
+    /* width: 70%; */
+}
+
+.lutris-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+}
+
+#lutris-recent a,
+a:hover,
+a:active,
+a:visited {
+    border: none;
+    outline: none;
+    text-decoration: none;
+    color: inherit;
+    -webkit-tap-highlight-color: white;
+    border-radius: 12px;
+    background-color: #252428;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.lutris-title {
+    font-variant: small-caps
+}
+
+.lutris-cover {
+    /* width: 186px;
+    height: 248px; */
+    transform: scale(0.7)
+}
