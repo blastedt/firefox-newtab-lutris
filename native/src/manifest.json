@@ -1,0 +1,6 @@
+{
+    "name": "lutris_recently_played",
+    "description": "Returns your recently played games to stdout",
+    "type": "stdio",
+    "allowed_extensions": ["@tim-newtab"]
+}
