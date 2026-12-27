@@ -20,7 +20,8 @@ async function main() {
     const [manifest_location, install_location] = process.argv.slice(2);
     const manifest = await get_manifest(manifest_location);
     const remedied = mutate_manifest(manifest, install_location);
-    console.log(remedied);
+    const json = JSON.stringify(remedied);
+    console.log(json);
 }
 
 main();
