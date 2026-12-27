@@ -1,9 +1,8 @@
 const RECENT_GAMES_URL = browser.runtime.getURL("./lutris_recent.json");
 
 async function getRecent() {
-    const res = await fetch(RECENT_GAMES_URL);
-    const json = await res.json();
-    return json;
+    const res = await browser.runtime.sendNativeMessage("lutris_recently_played", "");
+    return res;
 }
 
 async function renderGames(gameJson) {
