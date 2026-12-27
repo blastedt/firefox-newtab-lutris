@@ -1,3 +1,5 @@
+import fs from "node:fs/promises";
+
 export async function getMessage() {
   const header = new Uint32Array(1);
   await readFullAsync(1, header);
