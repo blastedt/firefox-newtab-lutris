@@ -22,7 +22,7 @@ function get_lutris_recent() {
 
 async function native_messenger() {
     try {
-        const message = await getMessage(); // we have to get a message or firefox will poop its pants (i think)
+        await getMessage(); // we have to get a message or firefox will poop its pants (i think)
         const lutris_recent = JSON.stringify(get_lutris_recent(), null, 3);
         await sendMessage(lutris_recent); // ignore the message and reply with recently played lutris games
     } catch (e) {
