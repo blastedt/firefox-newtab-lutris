@@ -1,41 +1,36 @@
 #!/usr/bin/env -S /usr/bin/node
 
 import fs from "node:fs/promises";
+import { execSync } from "node:child_process";
 
-async function getMessage() {
-  const header = new Uint32Array(1);
-  await readFullAsync(1, header);
-  const message = await readFullAsync(header[0]);
-  return message;
+import { getMessage, sendMessage } from "./native_messaging.js";
+
+
+function get_lutris_recent() {
+    const response = execSync("lutris -loj", { encoding: "utf-8" });
+    const json = JSON.parse(response);
+    const recent = json
+        .filter(game => game.lastplayed != null)
+        .map(game => ({
+            slug: game.slug,
+            name: game.name,
+            lastplayed: new Date(game.lastplayed),
+        }))
+        .sort((a, b) => a - b)
+    return recent;
 }
 
-async function readFullAsync(length, buffer = new Uint8Array(65536)) {
-  const data = [];
-  while (data.length < length) {
-    const input = await fs.open("/dev/stdin");
-    const { bytesRead } = await input.read({ buffer });
-    await input.close();
-    if (bytesRead === 0) {
-      break;
+
+async function native_messenger() {
+    while (true) {
+    try {
+        const message = await getMessage();
+        await sendMessage(message);
+    } catch (e) {
+        console.error(e);
+        process.exit(1);
     }
-    data.push(...buffer.subarray(0, bytesRead));
-  }
-  return new Uint8Array(data);
+    }
 }
 
-async function sendMessage(message) {
-  const header = Buffer.from(new Uint32Array([message.length]).buffer);
-  const stdout = process.stdout;
-  await stdout.write(header);
-  await stdout.write(message);
-}
-
-while (true) {
-  try {
-    const message = await getMessage();
-    await sendMessage(message);
-  } catch (e) {
-    console.error(e);
-    process.exit(1);
-  }
-}
+console.log(get_lutris_recent());
