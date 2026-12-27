@@ -4,7 +4,7 @@ My new tab page.
 
 Features: top sites, lutris connectivity
 
-~[Screenshot of the new tab page with Lutris games added](/visual.png)
+![Screenshot of the new tab page with Lutris games added](/visual.png)
 
 ## Building
 
