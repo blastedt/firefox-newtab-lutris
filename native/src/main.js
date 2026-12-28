@@ -14,7 +14,7 @@ function get_lutris_recent() {
             name: game.name,
             lastplayed: new Date(game.lastplayed),
         }))
-        .sort((a, b) => a - b)
+        .sort((a, b) => b.lastplayed - a.lastplayed)
         .slice(0, MAX_GAME_COUNT);
     return recent;
 }
